@@ -603,7 +603,7 @@ updateClock();
 
 /* ---------- midnight lock: the site opens at 12:00 AM IST on 14 Dec ---------- */
 // 14 Dec 2026, 00:00:00 IST  ==  13 Dec 2026, 18:30:00 UTC
-var OPEN_AT = Date.UTC(2026, 11, 13, 18, 30, 0);
+var OPEN_AT = Date.UTC(2026, 11, 13, 17, 10, 0);
 if(pv === 'soon' || pv === 'done') OPEN_AT = 0;      // test: skip the lock
 if(pv === 'locked') OPEN_AT = Date.now() + 12000;    // test: opens in 12 seconds
 var lk = { d:$('#lk-d'), h:$('#lk-h'), m:$('#lk-m'), s:$('#lk-s') }, lkUnit = $('#lkSecUnit');
