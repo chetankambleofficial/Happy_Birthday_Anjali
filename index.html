@@ -290,7 +290,7 @@ section[id]{scroll-margin-top:2rem}
     <svg class="onic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
   </button>
 </header>
-<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 
 <main id="main" hidden>
 
@@ -806,8 +806,29 @@ $('#openFinal').addEventListener('click', function(){
 /* ---------- music (optional, only starts when she taps the button) ---------- */
 var bgm = $('#bgm'), mBtn = $('#musicBtn'), playing = false;
 function setMusic(on){ playing = on; mBtn.classList.toggle('on', on); mBtn.setAttribute('aria-pressed', on); }
+var userPaused = false, autoDone = false, autoEvents = ['click','touchend','keydown'];
+function stopAutoListeners(){ autoEvents.forEach(function(ev){ document.removeEventListener(ev, autoStart, true); }); }
+// Browsers block sound until she touches the page, so the song starts on her first tap anywhere.
+function autoStart(e){
+  if(autoDone || userPaused) return;
+  if(e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
+  var p;
+  try{ p = bgm.play(); }catch(err){ p = null; }
+  if(p && p.then){
+    p.then(function(){ autoDone = true; setMusic(true); stopAutoListeners(); })
+     .catch(function(err){
+       if(err && err.name === 'NotAllowedError') return;   // try again on the next tap
+       autoDone = true; mBtn.hidden = true; stopAutoListeners();
+     });
+  }else{
+    autoDone = true; mBtn.hidden = true; stopAutoListeners();
+  }
+}
+autoEvents.forEach(function(ev){ document.addEventListener(ev, autoStart, true); });
+
 mBtn.addEventListener('click', function(){
-  if(playing){ bgm.pause(); setMusic(false); return; }
+  if(playing){ bgm.pause(); setMusic(false); userPaused = true; return; }
+  userPaused = false;
   var p;
   try{ p = bgm.play(); }catch(err){ p = null; }
   if(p && p.then){
