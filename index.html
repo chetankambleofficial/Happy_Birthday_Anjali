@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <title>Happy Birthday, Anjali</title>
-<meta name="claude:search" content="An interactive birthday surprise page with a midnight countdown lock, a handwritten-style letter, a photo gallery, a birthday cake with candles to blow out, a short love quiz and a final message. Dark red cinematic look inspired by movie countdown clocks.">
+<meta name="claude:search" content="A personal birthday surprise page with a handwritten-style letter, a timeline of a relationship, a photo gallery, open-when notes, promises, a tap-for-a-hug heart, a birthday cake with candles, a short love quiz and a final message. Dark red cinematic look.">
 
 <meta property="og:title" content="For Anjali">
 <meta property="og:description" content="Made something for you. Hope you like it.">
@@ -78,9 +78,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,9vw,3.4rem)
   background:radial-gradient(100% 70% at 50% 40%,#3b0813 0%,#12040a 55%,#070304 100%);transition:opacity .9s ease,transform .9s ease}
 .gate.leaving{opacity:0;transform:scale(1.06);pointer-events:none}
 .gate-in{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;text-align:center}
-.lock .panel{margin-top:.2rem}
-.lock .cd-label{white-space:nowrap;letter-spacing:.2em;font-size:clamp(.8rem,3.4vw,1.1rem)}
-.lock .cd-label::before,.lock .cd-label::after{flex:0 0 auto;width:clamp(14px,5vw,40px)}
 .gate .kicker,.gate .l1,.gate .l2,.gate .sub,.gate .enter-wrap{opacity:0}
 .kicker{font-family:var(--display);letter-spacing:.28em;font-size:clamp(.9rem,3.8vw,1.3rem);color:#d98a94;text-wrap:balance}
 .title{font-family:var(--display);font-weight:400;line-height:.92;color:var(--crimson);margin:1.1rem 0 1.4rem;text-shadow:0 0 18px rgba(255,42,68,.6),0 0 70px rgba(255,42,68,.3)}
@@ -120,30 +117,6 @@ section[id]{scroll-margin-top:2rem}
 .sec.wide{max-width:980px}
 .center{text-align:center}
 
-/* ---------- countdown ---------- */
-#countdown{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem .9rem 5rem}
-.cd-label{display:flex;align-items:center;gap:.9rem;font-family:var(--display);letter-spacing:.28em;font-size:clamp(.9rem,3.8vw,1.2rem);color:#e0707f;margin-bottom:1.8rem}
-.cd-label::before,.cd-label::after{content:"";height:1px;width:clamp(22px,8vw,70px);background:linear-gradient(90deg,transparent,var(--crimson))}
-.cd-label::after{transform:scaleX(-1)}
-.panel{position:relative;width:100%;max-width:900px;padding:1.7rem .4rem 1.3rem;border-top:1px solid rgba(255,42,68,.3);border-bottom:1px solid rgba(255,42,68,.3);background:linear-gradient(180deg,rgba(255,42,68,.06),rgba(255,42,68,0) 45%,rgba(255,42,68,.06))}
-.panel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);pointer-events:none}
-.clock{display:flex;align-items:flex-start;justify-content:center;gap:clamp(.1rem,1vw,.6rem)}
-.unit{position:relative;flex:1 1 0;min-width:0;text-align:center}
-.num{font-family:var(--digital);font-weight:800;font-size:clamp(1.6rem,10.8vw,5.6rem);line-height:1;color:var(--crimson);font-variant-numeric:tabular-nums;letter-spacing:.02em;
-  text-shadow:0 0 14px rgba(255,42,68,.8),0 0 46px rgba(255,42,68,.4)}
-.ulab{margin-top:.7rem;font-family:var(--display);letter-spacing:.2em;font-size:clamp(.62rem,2.7vw,.95rem);color:var(--dim)}
-.sep{flex:0 0 auto;font-family:var(--digital);font-weight:800;font-size:clamp(1.3rem,8vw,3.8rem);line-height:1;color:rgba(255,42,68,.55);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:.2}}
-.unit.sec-u::after{content:"";position:absolute;inset:-8% -6%;border-radius:14px;background:radial-gradient(closest-side,rgba(255,42,68,.3),transparent);opacity:0;pointer-events:none}
-.unit.sec-u.tick::after{animation:pulse .9s ease-out}
-@keyframes pulse{0%{opacity:.95}100%{opacity:0}}
-.cd-note{margin-top:1.6rem;font-style:italic;color:var(--dim)}
-.cd-done{display:none;font-family:var(--display);font-size:clamp(2rem,9vw,4rem);line-height:1.08;letter-spacing:.04em;color:var(--crimson);max-width:15em;text-wrap:balance;text-shadow:0 0 20px rgba(255,42,68,.6),0 0 70px rgba(255,42,68,.3)}
-#countdown.done .panel,#countdown.done .cd-note{display:none}
-#countdown.done .cd-done{display:block}
-.cue{position:absolute;bottom:1.2rem;left:50%;margin-left:-.5px;width:1px;height:46px;background:linear-gradient(var(--crimson),transparent);animation:cue 2.2s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(8px);opacity:.8}}
-
 /* ---------- letter ---------- */
 .paper{position:relative;max-width:560px;margin:.6rem auto 0;padding:2.1rem 1.3rem 1.6rem 2.7rem;transform:rotate(-.8deg);
   background-color:var(--paper);
@@ -164,7 +137,9 @@ section[id]{scroll-margin-top:2rem}
 .shot .cap{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .8rem .7rem;background:linear-gradient(transparent,rgba(7,3,4,.88));font-style:italic;font-size:1.02rem;line-height:1.3;color:#f4e0e0}
 @media(hover:hover){.shot:hover img{transform:scale(1.05)}}
 .shot.missing img{visibility:hidden}
-.shot.missing::before{content:attr(data-file);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;font-family:var(--digital);font-size:.68rem;letter-spacing:.05em;color:rgba(255,120,135,.55)}
+.shot.missing{background:radial-gradient(ellipse at 50% 38%,rgba(255,42,68,.22),transparent 58%),linear-gradient(145deg,#35101c,#12070c)}
+.shot.missing::before{content:'A little memory\A belongs here  ♥';white-space:pre;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;font-family:var(--hand);font-size:1.7rem;line-height:1.2;color:rgba(255,210,218,.85)}
+.shot.missing .cap{z-index:1}
 .lb{position:fixed;inset:0;z-index:150;background:rgba(5,2,3,.96);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease;padding:1rem 0 4.5rem}
 .lb.open{opacity:1}
 .lb figure{display:flex;flex-direction:column;align-items:center;gap:.9rem;transform:scale(.96);transition:transform .3s ease}
@@ -228,10 +203,71 @@ section[id]{scroll-margin-top:2rem}
 .btn.gone{opacity:0;transform:scale(.92);pointer-events:none}
 .foot{margin-top:2.4rem;font-size:1.05rem;color:var(--dim);font-style:italic}
 
+/* ---------- intro ---------- */
+#intro{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.4rem 5rem}
+.ecg{width:min(60vw,220px);margin-bottom:1.6rem}
+.ecg svg{display:block;width:100%;height:auto}
+.ecg path{fill:none;stroke:var(--crimson);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:320;stroke-dashoffset:320;animation:beat 2.6s ease-in-out infinite}
+h2.big{font-size:clamp(3rem,15vw,6.5rem);letter-spacing:.04em;margin-bottom:1.2rem;text-shadow:0 0 22px rgba(255,42,68,.6),0 0 70px rgba(255,42,68,.3)}
+.intro-p{max-width:21em;font-size:1.35rem;color:#ecd3d6}
+.cue{position:absolute;bottom:1.2rem;left:50%;margin-left:-.5px;width:1px;height:46px;background:linear-gradient(var(--crimson),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(8px);opacity:.8}}
+
+/* ---------- gentle reveal ---------- */
+.rv{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- story ---------- */
+.tl{position:relative;margin-top:1.6rem;padding-left:1.8rem}
+.tl::before{content:"";position:absolute;left:5px;top:.6rem;bottom:.6rem;width:1px;background:linear-gradient(var(--crimson),rgba(255,42,68,.1))}
+.tl-item{position:relative;margin-bottom:2.2rem}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{content:"";position:absolute;left:calc(-1.8rem + 1px);top:.6rem;width:9px;height:9px;border-radius:50%;background:var(--crimson);box-shadow:0 0 12px rgba(255,42,68,.7)}
+.tl-item h3{font-size:1.5rem;font-weight:600;line-height:1.2;margin-bottom:.3rem;color:#ffd9de}
+.tl-item p{color:#e6cfd2}
+
+/* ---------- reasons ---------- */
+.rs{margin-top:1.4rem}
+.rs p{font-size:clamp(1.35rem,5.6vw,1.8rem);line-height:1.35;font-style:italic;color:#f0d6d9;padding-left:1.1rem;border-left:2px solid rgba(255,42,68,.45);margin-bottom:1.7rem}
+.rs p.last{font-style:normal;font-weight:600;color:#fff;border-left-color:var(--crimson);text-shadow:0 0 20px rgba(255,42,68,.35);margin-bottom:0}
+
+/* ---------- open when ---------- */
+.ow{display:grid;gap:.7rem;margin-top:1.2rem}
+.ow-item{border:1px solid rgba(255,42,68,.25);border-radius:16px;background:linear-gradient(180deg,rgba(90,14,28,.3),rgba(20,5,10,.5));overflow:hidden}
+.ow-btn{display:flex;align-items:center;gap:.8rem;width:100%;min-height:58px;padding:.9rem 1rem;text-align:left;background:none;border:0;cursor:pointer;color:var(--text);font-size:1.25rem;font-weight:600;line-height:1.2}
+.ow-btn svg{flex:0 0 auto;width:26px;height:26px;fill:none;stroke:#ff8a99;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ow-btn .chev{margin-left:auto;width:18px;height:18px;transition:transform .3s ease}
+.ow-item.open .chev{transform:rotate(180deg)}
+.ow-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.ow-item.open .ow-body{grid-template-rows:1fr}
+.ow-body>div{overflow:hidden;min-height:0}
+.ow-note{margin:0 .8rem .8rem;padding:1rem 1rem .5rem;background:var(--paper);border-radius:6px}
+.ow-note p{font-family:var(--hand);font-weight:500;font-size:1.5rem;line-height:1.75rem;color:var(--pen)}
+
+/* ---------- promises ---------- */
+.pr{list-style:none;margin-top:1.2rem;display:grid;gap:1.1rem}
+.pr li{display:flex;gap:.9rem;align-items:flex-start;font-size:1.3rem;line-height:1.4}
+.pr li svg{flex:0 0 auto;width:20px;height:20px;margin-top:.28rem;fill:var(--crimson)}
+.pr-sign{margin-top:1.6rem;font-family:var(--hand);font-weight:700;font-size:2rem;color:#f0d6d9}
+
+/* ---------- hug ---------- */
+.hug-btn{position:relative;display:grid;place-items:center;width:132px;height:132px;margin:1.2rem auto 1.1rem;border-radius:50%;border:1px solid var(--crimson);cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,rgba(255,42,68,.3),rgba(90,14,28,.4));box-shadow:0 0 40px rgba(255,42,68,.3);transition:transform .15s}
+.hug-btn:active{transform:scale(.94)}
+@keyframes hug-pop{0%{transform:scale(1)}45%{transform:scale(1.13)}100%{transform:scale(1)}}
+.hug-btn.hug-pop{animation:hug-pop .42s ease}
+.hug-btn svg{width:58px;height:58px;fill:var(--crimson);animation:hb 1.6s ease-in-out infinite}
+@keyframes hb{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.hug-count{font-family:var(--display);letter-spacing:.2em;font-size:1.15rem;color:var(--dim)}
+.hug-msg{min-height:3.2em;margin-top:.5rem;font-style:italic;font-size:1.35rem;line-height:1.35;color:#f4d6da}
+.fxheart{position:absolute;color:var(--crimson);will-change:transform,opacity}
+.fxheart svg{display:block;width:100%;height:100%;fill:currentColor}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}
 }
+
 </style>
 </head>
 <body class="locked">
@@ -249,28 +285,11 @@ section[id]{scroll-margin-top:2rem}
 
 <!-- Opening gate -->
 <div id="gate" class="gate">
-  <!-- Before 12:00 AM IST on 14 Dec: locked countdown -->
-  <div id="gateLock" class="gate-in lock" hidden>
-    <p class="cd-label">YOUR SURPRISE OPENS IN</p>
-    <div class="panel" role="timer" aria-live="off">
-      <div class="clock">
-        <div class="unit"><div class="num" id="lk-d">00</div><div class="ulab">DAYS</div></div>
-        <span class="sep" aria-hidden="true">:</span>
-        <div class="unit"><div class="num" id="lk-h">00</div><div class="ulab">HOURS</div></div>
-        <span class="sep" aria-hidden="true">:</span>
-        <div class="unit"><div class="num" id="lk-m">00</div><div class="ulab">MINUTES</div></div>
-        <span class="sep" aria-hidden="true">:</span>
-        <div class="unit sec-u" id="lkSecUnit"><div class="num" id="lk-s">00</div><div class="ulab">SECONDS</div></div>
-      </div>
-    </div>
-    <p class="cd-note">Come back at 12:00 AM on December 14.</p>
-  </div>
-
-  <!-- From 12:00 AM IST on 14 Dec: the opening screen -->
+  <!-- Opening screen -->
   <div id="gateOpen" class="gate-in">
     <p class="kicker">THIS DAY IS ALL ABOUT YOU</p>
     <h1 class="title"><span class="l1">HAPPY BIRTHDAY</span><span class="l2">ANJALI</span></h1>
-    <p class="sub">Made something for you. Hope you like it. ❤️</p>
+    <p class="sub">I made this little corner of the internet just for you. ❤️</p>
     <div class="enter-wrap"><button id="enter" class="btn pulse" type="button">ENTER</button></div>
   </div>
 </div>
@@ -278,9 +297,13 @@ section[id]{scroll-margin-top:2rem}
 <!-- Navigation -->
 <header id="nav" class="nav" hidden>
   <nav class="links" aria-label="Sections">
-    <a href="#countdown">Countdown</a>
     <a href="#letter">Letter</a>
+    <a href="#story">Our story</a>
     <a href="#memories">Memories</a>
+    <a href="#reasons">Why I love you</a>
+    <a href="#openwhen">Open when</a>
+    <a href="#promises">Promises</a>
+    <a href="#hug">A hug</a>
     <a href="#cakeSec">Cake</a>
     <a href="#quizSec">Quiz</a>
     <a href="#surprise">Surprise</a>
@@ -294,22 +317,11 @@ section[id]{scroll-margin-top:2rem}
 
 <main id="main" hidden>
 
-  <!-- 1. Countdown -->
-  <section id="countdown">
-    <p class="cd-label">THE BIRTHDAY COUNTDOWN</p>
-    <div class="panel" role="timer" aria-live="off">
-      <div class="clock">
-        <div class="unit"><div class="num" id="cd-d">00</div><div class="ulab">DAYS</div></div>
-        <span class="sep" aria-hidden="true">:</span>
-        <div class="unit"><div class="num" id="cd-h">00</div><div class="ulab">HOURS</div></div>
-        <span class="sep" aria-hidden="true">:</span>
-        <div class="unit"><div class="num" id="cd-m">00</div><div class="ulab">MINUTES</div></div>
-        <span class="sep" aria-hidden="true">:</span>
-        <div class="unit sec-u" id="secUnit"><div class="num" id="cd-s">00</div><div class="ulab">SECONDS</div></div>
-      </div>
-    </div>
-    <p class="cd-note" id="cdNote">Until the last minute of your birthday.</p>
-    <p class="cd-done" id="cdDone">THE DAY MAY BE OVER, BUT YOU DESERVE TO BE CELEBRATED EVERY DAY.</p>
+  <!-- 1. Intro -->
+  <section id="intro">
+    <div class="ecg" aria-hidden="true"><svg viewBox="0 0 280 60"><path d="M0 30 H92 L104 30 L114 8 L126 52 L138 18 L148 30 H280"/></svg></div>
+    <h2 class="big">Take your time.</h2>
+    <p class="intro-p">I did not make this to be rushed. Take your time, read every little note, open the envelopes and tap the heart. I wanted you to have a place you can come back to whenever you need a reminder of how special you are to me.</p>
     <span class="cue" aria-hidden="true"></span>
   </section>
 
@@ -319,12 +331,21 @@ section[id]{scroll-margin-top:2rem}
       <h2>A little something from me...</h2>
       <article class="paper">
         <p>Anjali,</p>
-        <p>I wanted to make something special for you, so I made this. It may be just a small website, but I made it with a lot of love, and I hope you can feel that while you read it.</p>
-        <p>Your happiness matters to me. More than I say out loud, probably. If this makes you smile even for a minute, then every hour I spent on it was worth it.</p>
-        <p>I hope your coming year is filled with beautiful memories. Good days, good food, good people, and all the little things you have been wishing for.</p>
-        <p>That is all I really wanted. I want you to smile when you see this.</p>
+        <p>I kept thinking about what I could give you that would feel a little more personal than an ordinary gift. So I sat down and made this little website. It is not perfect, but every word, every detail and every small surprise is here because of you. I hope you can feel the love I put into it.</p>
+        <p>You matter to me in ways I probably do not explain often enough. I love the little conversations, the silly moments, the laughs that come out of nowhere and even the quiet moments when there is nothing special to say. Somehow, having you in my life makes ordinary days feel less ordinary.</p>
+        <p>For this new year of your life, I wish you peaceful mornings, happy surprises, good health, exciting opportunities and the courage to go after everything you dream about. I hope you never forget how capable, beautiful and worthy of happiness you are.</p>
+        <p>And whenever life feels heavy, I hope you remember that you are loved, appreciated and never as alone as you might feel. Happy birthday, Anjali. I am really glad you are you.</p>
         <p class="sign">Yours,<br>Chetan ❤️</p>
       </article>
+    </div>
+  </section>
+
+  <!-- Our story -->
+  <section id="story">
+    <div class="sec">
+      <h2>How we got here</h2>
+      <p class="lead">Not every date. Just the moments I remember best.</p>
+      <div class="tl" id="tl"></div>
     </div>
   </section>
 
@@ -332,8 +353,46 @@ section[id]{scroll-margin-top:2rem}
   <section id="memories">
     <div class="sec wide">
       <h2>Our memories</h2>
-      <p class="lead">A few of my favourite moments. Tap any photo to see it bigger.</p>
+      <p class="lead">A few little spaces for the moments I want to keep close. I have left these ready for our photos.</p>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- Things I love about you -->
+  <section id="reasons">
+    <div class="sec">
+      <h2>Things I love about you</h2>
+      <p class="lead">I tried to write them down. I will never get to the end of the list.</p>
+      <div class="rs" id="rs"></div>
+    </div>
+  </section>
+
+  <!-- Open when -->
+  <section id="openwhen">
+    <div class="sec">
+      <h2>Open when...</h2>
+      <p class="lead">Little notes for the days you might need them. Tap one.</p>
+      <div class="ow" id="ow"></div>
+    </div>
+  </section>
+
+  <!-- Promises -->
+  <section id="promises">
+    <div class="sec">
+      <h2>What I promise you</h2>
+      <ul class="pr" id="pr"></ul>
+      <p class="pr-sign">Chetan</p>
+    </div>
+  </section>
+
+  <!-- Hug -->
+  <section id="hug" class="center">
+    <div class="sec">
+      <h2>A hug, from me</h2>
+      <p class="lead">Whenever you tap this heart, imagine me pulling you into the warmest, safest hug. No hurry to let go.</p>
+      <button id="hugBtn" class="hug-btn" type="button" aria-label="Send a hug"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+      <p class="hug-count" id="hugCount">0 hugs</p>
+      <p class="hug-msg" id="hugMsg" aria-live="polite">Go on. Tap it.</p>
     </div>
   </section>
 
@@ -410,6 +469,7 @@ section[id]{scroll-margin-top:2rem}
       <p class="foot">Made by Chetan, for Anjali.</p>
     </div>
   </section>
+
 </main>
 
 <!-- Lightbox -->
@@ -431,7 +491,7 @@ section[id]{scroll-margin-top:2rem}
 'use strict';
 
 /* =====================================================================
-   EDIT THESE TWO LISTS TO MAKE IT MORE PERSONAL
+   EDIT THESE LISTS TO MAKE IT MORE PERSONAL
    ===================================================================== */
 
 // Photo captions. Change the text to real memories. Keep the file names the same.
@@ -450,14 +510,52 @@ var PHOTOS = [
 var QUIZ = [
   { q:'What did Chetan make for your birthday?',
     o:['A surprise party','A little website, made with love','A new phone','Absolutely nothing'], a:1 },
-  { q:'When is your birthday?',
-    o:['December 4','December 24','December 14','January 14'], a:2 },
+  { q:'If you are Bubu, who am I?',
+    o:['Dudu','Batman','Iron Man','Spider-Man'], a:0 },
   { q:'What does Chetan most want to see when you open this?',
     o:['A quick scroll and a close','A five-star review','A very serious face','You, smiling'], a:3 },
-  { q:'Who is Chetan\u2019s favourite person in the whole world?',
-    o:['Anjali','His phone','Sleep','Whoever has the last slice of pizza'], a:0 },
+  { q:'What is my favourite thing in the world?',
+    o:['MARVEL','Video games','Technology','Anjali'], a:3 },
   { q:'How often do you deserve to be celebrated?',
     o:['Once a year, tops','Only on weekends','Every single day','Only when it\u2019s convenient'], a:2 }
+];
+
+// How we got here. Replace the words with your real story. Add dates if you like.
+var STORY = [
+  { t:'The beginning', p:'Before I knew it, you were someone I looked forward to talking to. I did not think much of it at the time. I do now.' },
+  { t:'When it started to feel different', p:'At some point, talking to you stopped being something I did and became something I needed. Slowly, and then all at once.' },
+  { t:'The day I was sure', p:'There was a moment when I just knew. No big reason. You were being yourself, and that was enough for me.' },
+  { t:'Today', p:'Your birthday. I wanted to give you something that is only yours, so I made this.' }
+];
+
+// Things Chetan loves about Anjali. The last line is shown bigger.
+var REASONS = [
+  'The way you laugh when something is really funny.',
+  'How much you care about the people you love.',
+  'That you stay yourself, even when it would be easier not to.',
+  'Your smile, especially when you are trying not to smile.',
+  'How you make an ordinary day feel better without even trying.',
+  'That you are strong and soft at the same time.',
+  'How easy it is to be quiet with you.',
+  'And a hundred small things I will never be able to explain.'
+];
+
+// Notes inside the "Open when" envelopes.
+var OPENWHEN = [
+  { t:'Open when you are sad', p:'Hey. I wish I could sit next to you right now. You do not have to be okay, and you do not have to explain anything. Take a slow breath, drink some water, and remember I am on your side. This will pass, and I will be here while it does.' },
+  { t:'Open when you miss me', p:'I miss you too. Probably at the same time. Close your eyes and think of the last time we laughed together. That is me, right there with you. And if you want to hear my voice, call me. I will pick up.' },
+  { t:'Open when you cannot sleep', p:'Put the phone down in a minute. Breathe in slowly, and let it out even slower. Whatever is on your mind will still be there tomorrow, and so will I. Good night, Anjali. Sleep well.' },
+  { t:'Open when you doubt yourself', p:'You are more capable than you think, and I am not just saying it. I have seen how you handle things. You do not need to be perfect. You just need to keep going, and I will be cheering for you the whole way.' },
+  { t:'Open when you need a smile', p:'Okay, here is your reason. Somebody spent hours making a website just for you. Think about how ridiculous that is. Now smile.' }
+];
+
+// Chetan's promises.
+var PROMISES = [
+  'I will listen, even when I do not have the answer.',
+  'I will be honest with you, even when it is hard.',
+  'I will be on your side on the bad days too.',
+  'I will try to make you laugh every chance I get.',
+  'I will celebrate you, and not only once a year.'
 ];
 
 /* ===================================================================== */
@@ -467,6 +565,78 @@ var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAl
 var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var rand = function(a,b){ return a + Math.random()*(b-a); };
 var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+/* ---------- story, reasons, open when, promises ---------- */
+var rvIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rvIO.unobserve(e.target); } });
+}, { threshold:.25 }) : null;
+function reveal(n){ n.classList.add('rv'); if(rvIO) rvIO.observe(n); else n.classList.add('in'); }
+function mk(tag, cls, txt){ var n = document.createElement(tag); if(cls) n.className = cls; if(txt) n.textContent = txt; return n; }
+
+var tl = $('#tl');
+STORY.forEach(function(x){
+  var it = mk('div','tl-item'); it.appendChild(mk('h3',null,x.t)); it.appendChild(mk('p',null,x.p));
+  tl.appendChild(it); reveal(it);
+});
+var rs = $('#rs');
+REASONS.forEach(function(r, i){
+  var p = mk('p', i === REASONS.length-1 ? 'last' : '', r); rs.appendChild(p); reveal(p);
+});
+var ow = $('#ow');
+var ENV = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+OPENWHEN.forEach(function(o, i){
+  var it = mk('div','ow-item'), b = mk('button','ow-btn');
+  b.type = 'button'; b.id = 'owb' + i; b.setAttribute('aria-expanded','false');
+  b.innerHTML = ENV + '<span></span>' + CHEV; b.querySelector('span').textContent = o.t;
+  var body = mk('div','ow-body'), inner = mk('div'), note = mk('div','ow-note');
+  note.appendChild(mk('p',null,o.p)); inner.appendChild(note); body.appendChild(inner);
+  body.setAttribute('role','region'); body.setAttribute('aria-labelledby', b.id);
+  b.addEventListener('click', function(){
+    var open = !it.classList.contains('open');
+    $$('#ow .ow-item').forEach(function(x){ x.classList.remove('open'); x.querySelector('.ow-btn').setAttribute('aria-expanded','false'); });
+    if(open){ it.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+  });
+  it.appendChild(b); it.appendChild(body); ow.appendChild(it);
+});
+var pr = $('#pr');
+PROMISES.forEach(function(t){
+  var li = mk('li'); li.innerHTML = HEART; li.appendChild(mk('span',null,t)); pr.appendChild(li); reveal(li);
+});
+
+/* ---------- hug ---------- */
+var hugN = 0, hugBtn = $('#hugBtn'), hugCount = $('#hugCount'), hugMsg = $('#hugMsg');
+var HUGMSG = [[1,'A tight hug, Anjali. I wish I could give you this one in person. ❤️'],[2,'One more, because the first one was not nearly enough.'],[5,'If I could, I would pause this moment and keep you in my arms a little longer.'],[10,'Whenever you need comfort, come back and tap this. I am sending you all my love.'],[20,'Twenty hugs and still not enough. You deserve a lifetime of them. ❤️']];
+function heartsBurst(src){
+  if(RM) return;
+  var fx = $('#fx'), r = src.getBoundingClientRect(), ox = r.left + r.width/2, oy = r.top + r.height/2;
+  for(var i=0;i<7;i++){
+    var h = document.createElement('span'), s = rand(14,26);
+    h.className = 'fxheart'; h.innerHTML = HEART;
+    h.style.cssText = 'left:'+(ox-s/2)+'px;top:'+(oy-s/2)+'px;width:'+s+'px;height:'+s+'px';
+    fx.appendChild(h);
+    var dx = rand(-70,70), dy = -rand(90,190);
+    var a = h.animate([
+      { transform:'translate(0,0) scale(.6)', opacity:0 },
+      { transform:'translate('+(dx*.5)+'px,'+(dy*.5)+'px) scale(1)', opacity:1, offset:.25 },
+      { transform:'translate('+dx+'px,'+dy+'px) scale(.9)', opacity:0 }
+    ], { duration:rand(1100,1700), easing:'ease-out', fill:'forwards' });
+    a.onfinish = (function(n){ return function(){ n.remove(); }; })(h);
+  }
+}
+hugBtn.addEventListener('click', function(){
+  hugN++;
+  hugCount.textContent = hugN + (hugN === 1 ? ' hug' : ' hugs');
+  var m = null; HUGMSG.forEach(function(x){ if(hugN >= x[0]) m = x[1]; });
+  if(m) hugMsg.textContent = m;
+  else hugMsg.textContent = 'Another hug, just for you. You are loved more than these little taps can say. ❤️';
+  heartsBurst(hugBtn);
+  hugBtn.classList.remove('hug-pop');
+  void hugBtn.offsetWidth;
+  hugBtn.classList.add('hug-pop');
+});
+
+
 
 /* ---------- toast ---------- */
 var toastEl = $('#toast'), toastT;
@@ -575,51 +745,6 @@ $('#enter').addEventListener('click', function(){
   startHearts();
   setTimeout(function(){ gate.hidden = true; }, 950);
 });
-
-/* ---------- countdown (India Standard Time) ---------- */
-// 15 Dec 2026, 00:00:00 IST  ==  14 Dec 2026, 18:30:00 UTC
-var TARGET = Date.UTC(2026, 11, 14, 18, 30, 0);
-var pv = new URLSearchParams(window.location.search).get('preview');
-if(pv === 'soon') TARGET = Date.now() + 12000;   // test: ends in 12 seconds
-if(pv === 'done') TARGET = Date.now() - 1000;    // test: already finished
-var cd = { d:$('#cd-d'), h:$('#cd-h'), m:$('#cd-m'), s:$('#cd-s') }, secUnit = $('#secUnit'), cdSec = $('#countdown');
-function pad(n){ return (n < 10 ? '0' : '') + n; }
-function updateClock(){
-  var diff = TARGET - Date.now();
-  if(diff <= 0){
-    cd.d.textContent = cd.h.textContent = cd.m.textContent = cd.s.textContent = '00';
-    cdSec.classList.add('done');
-    return;
-  }
-  var s = Math.floor(diff/1000);
-  cd.d.textContent = pad(Math.floor(s/86400));
-  cd.h.textContent = pad(Math.floor((s%86400)/3600));
-  cd.m.textContent = pad(Math.floor((s%3600)/60));
-  cd.s.textContent = pad(s%60);
-  secUnit.classList.remove('tick'); void secUnit.offsetWidth; secUnit.classList.add('tick');
-  setTimeout(updateClock, 1000 - (Date.now() % 1000) + 5);
-}
-updateClock();
-
-/* ---------- midnight lock: the site opens at 12:00 AM IST on 14 Dec ---------- */
-// 14 Dec 2026, 00:00:00 IST  ==  13 Dec 2026, 18:30:00 UTC
-var OPEN_AT = Date.UTC(2026, 11, 13, 17, 10, 0);
-if(pv === 'soon' || pv === 'done') OPEN_AT = 0;      // test: skip the lock
-if(pv === 'locked') OPEN_AT = Date.now() + 12000;    // test: opens in 12 seconds
-var lk = { d:$('#lk-d'), h:$('#lk-h'), m:$('#lk-m'), s:$('#lk-s') }, lkUnit = $('#lkSecUnit');
-var gateOpen = $('#gateOpen'), gateLock = $('#gateLock');
-function updateLock(){
-  var diff = OPEN_AT - Date.now();
-  if(diff <= 0){ gateLock.hidden = true; gateOpen.hidden = false; return; }
-  var s = Math.floor(diff/1000);
-  lk.d.textContent = pad(Math.floor(s/86400));
-  lk.h.textContent = pad(Math.floor((s%86400)/3600));
-  lk.m.textContent = pad(Math.floor((s%3600)/60));
-  lk.s.textContent = pad(s%60);
-  lkUnit.classList.remove('tick'); void lkUnit.offsetWidth; lkUnit.classList.add('tick');
-  setTimeout(updateLock, 1000 - (Date.now() % 1000) + 5);
-}
-if(OPEN_AT > Date.now()){ gateOpen.hidden = true; gateLock.hidden = false; updateLock(); }
 
 /* ---------- nav, scroll, back to top ---------- */
 var links = $$('.links a');
@@ -843,5 +968,6 @@ bgm.addEventListener('error', function(){ setMusic(false); mBtn.hidden = true; }
 
 })();
 </script>
+
 </body>
 </html>
