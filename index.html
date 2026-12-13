@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Happy Birthday Anjali ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#ff6f9f;--deep:#b52d63;--cream:#fff8f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#fff5f7,#ffe4ed 55%,#fff8f1);color:#52283b;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:24px 18px 70px}.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#b65b7d;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif}h1{font-size:clamp(42px,11vw,76px);line-height:1.02;margin:18px 0;color:#a92d60}h1 span{color:#f26e9d}.sub{font-size:16px;line-height:1.7;max-width:480px;color:#805568}
+button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(120deg,#ff78a5,#d94e83);color:white;font-weight:700;font-size:14px;box-shadow:0 9px 24px #e76b9740;cursor:pointer}
+button:active{transform:scale(.98)}.hero button{margin-top:20px}.heart{font-size:42px;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.card{background:#ffffffc9;border:1px solid #fff;box-shadow:0 16px 45px #a7446812;border-radius:26px;padding:25px;margin:24px 0;backdrop-filter:blur(8px)}
+h2{font-size:30px;color:#a92d60;margin:0 0 12px}.message{font-size:16px;line-height:1.9;color:#765064}
+.signature{font-family:'Playfair Display',serif;font-size:25px;color:#b52d63;margin-top:16px}
+.cake{font-size:80px;text-align:center;margin:12px}.candles{font-size:26px;text-align:center;letter-spacing:8px}.center{text-align:center}
+.quiz-question{font-weight:700;font-size:18px;line-height:1.5;margin:14px 0}.answers{display:grid;gap:10px}.answers button{background:#fff;color:#a33b68;border:1px solid #f7c4d6;box-shadow:none;text-align:left}.answers button:hover{background:#fff0f5}.feedback{min-height:28px;color:#b52d63;font-weight:700;margin-top:12px}
+.progress{height:7px;background:#f7d6e2;border-radius:9px;overflow:hidden;margin:14px 0}.progress div{height:100%;width:0;background:#ed6c9b;transition:width .3s}
+footer{text-align:center;color:#a16a80;font-size:12px;padding:30px 0}.float{position:fixed;bottom:-30px;pointer-events:none;animation:rise 7s linear forwards;z-index:5}@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.hidden{display:none}.tiny{font-size:12px;color:#a8798d}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="eyebrow">A little surprise made with love</div>
+ <div class="heart">💗</div>
+ <h1>Happy Birthday,<br><span>Anjali</span></h1>
+ <p class="sub">Today is all about you — your smile, your happiness, and all the beautiful little things that make you special.</p>
+ <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Open your surprise ✨</button>
+ <p class="tiny">P.S. Keep scrolling… there's a little game for you!</p>
+</section>
+
+<section class="card" id="letter">
+ <div class="eyebrow">A letter for you</div>
+ <h2>To my favourite person 💌</h2>
+ <div class="message">
+  Happy Birthday, Anjali! ❤️<br><br>
+  I may not have a grand gift today, but I wanted to make something with my own hands — a small corner of the internet just for you.<br><br>
+  Thank you for being you. I hope this new year of your life brings you endless smiles, peace, confidence, beautiful memories, and every little thing your heart wishes for.<br><br>
+  No matter how simple this surprise is, the feeling behind it is real. You deserve to feel loved and celebrated today and every day.
+ </div>
+ <div class="signature">With love, always ❤️</div>
+</section>
+
+<section class="card center">
+ <div class="eyebrow">Make a wish</div>
+ <h2>Your birthday cake 🎂</h2>
+ <div class="candles" id="flames">🕯️ 🕯️ 🕯️</div>
+ <div class="cake">🎂</div>
+ <p class="message">Close your eyes, make a wish, and tap the button to blow out your candles!</p>
+ <button onclick="blowCandles()">Blow the candles 🌬️</button>
+ <p class="feedback" id="wish"></p>
+</section>
+
+<section class="card" id="game">
+ <div class="eyebrow">A tiny birthday game</div>
+ <h2>How well do you know us? 💕</h2>
+ <p class="message">Answer these just-for-fun questions. Let's see your score!</p>
+ <div class="progress"><div id="bar"></div></div>
+ <div id="quiz">
+  <div class="quiz-question" id="question">Ready, birthday girl?</div>
+  <div class="answers" id="answers"><button onclick="startQuiz()">Let's play 🎮</button></div>
+  <div class="feedback" id="result"></div>
+ </div>
+</section>
+
+<section class="card center">
+ <div class="eyebrow">One last thing</div>
+ <h2>You are a beautiful part of my story 🌷</h2>
+ <p class="message">I hope you smile as you read this. Today, eat your favourite food, laugh a little louder, take lots of pictures, and enjoy every moment. Happy Birthday once again, Anjali! ❤️</p>
+ <button onclick="showLove()">Tap for one final surprise 🎁</button>
+ <p class="feedback" id="final"></p>
+</section>
+<footer>Made with 💗, just for Anjali · 14 December 2026</footer>
+</main>
+<script>
+const questions=[
+ {q:"What's the most important thing on your birthday?",a:["Lots of happiness","A little magic","Feeling loved","All of the above"],c:3,why:"Correct! You deserve all of it. 💗"},
+ {q:"What should we collect more of together?",a:["Beautiful memories","Funny moments","Cute photos","All of the above"],c:3,why:"Yes! More memories, laughter and photos. 📸"},
+ {q:"What's the best birthday wish?",a:["A perfect day","A happy year ahead","All your dreams coming true","All of these"],c:3,why:"Exactly. May all the good things find you! ✨"}
+];
+let current=0,score=0;
+function startQuiz(){current=0;score=0;showQuestion()}
+function showQuestion(){
+ document.getElementById('result').textContent='';
+ document.getElementById('question').textContent=questions[current].q;
+ document.getElementById('bar').style.width=(current/questions.length*100)+'%';
+ const box=document.getElementById('answers');box.innerHTML='';
+ questions[current].a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(i);box.appendChild(b)});
+}
+function answer(i){
+ const q=questions[current];const buttons=document.querySelectorAll('#answers button');buttons.forEach(b=>b.disabled=true);
+ if(i===q.c)score++;
+ document.getElementById('result').textContent=q.why;
+ setTimeout(()=>{current++;if(current<questions.length)showQuestion();else{
+ document.getElementById('bar').style.width='100%';
+ document.getElementById('question').textContent='You did it, birthday girl! 🎉';
+ document.getElementById('answers').innerHTML='<button onclick="startQuiz()">Play again ↻</button>';
+ document.getElementById('result').textContent=`Your score: ${score}/${questions.length} — sending you 100% birthday love! ❤️`;
+ }},1100);
+}
+function blowCandles(){document.getElementById('flames').textContent='✨  ✨  ✨';document.getElementById('wish').textContent='Wish sent to the universe! May it come true. 💖';confettiHearts()}
+function showLove(){document.getElementById('final').textContent='Surprise! You are loved more than this little website can ever say. Happy Birthday, Anjali! ❤️';confettiHearts()}
+function confettiHearts(){for(let i=0;i<18;i++){const e=document.createElement('div');e.className='float';e.textContent=['💗','💕','✨','🌸'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}}
+setInterval(()=>{if(Math.random()>.45){const e=document.createElement('div');e.className='float';e.textContent='♥';e.style.left=Math.random()*100+'vw';e.style.color='#f28bad';e.style.fontSize='17px';document.body.appendChild(e);setTimeout(()=>e.remove(),7200)}},1800);
+</script>
+</body>
+</html>
