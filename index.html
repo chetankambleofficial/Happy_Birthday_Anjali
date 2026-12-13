@@ -15,7 +15,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2a44' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Orbitron:wght@600;800&display=swap" rel="stylesheet"></noscript>
 
 <style>
 [hidden]{display:none!important}
@@ -78,6 +79,8 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,9vw,3.4rem)
 .gate.leaving{opacity:0;transform:scale(1.06);pointer-events:none}
 .gate-in{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;text-align:center}
 .lock .panel{margin-top:.2rem}
+.lock .cd-label{white-space:nowrap;letter-spacing:.2em;font-size:clamp(.8rem,3.4vw,1.1rem)}
+.lock .cd-label::before,.lock .cd-label::after{flex:0 0 auto;width:clamp(14px,5vw,40px)}
 .gate .kicker,.gate .l1,.gate .l2,.gate .sub,.gate .enter-wrap{opacity:0}
 .kicker{font-family:var(--display);letter-spacing:.28em;font-size:clamp(.9rem,3.8vw,1.3rem);color:#d98a94;text-wrap:balance}
 .title{font-family:var(--display);font-weight:400;line-height:.92;color:var(--crimson);margin:1.1rem 0 1.4rem;text-shadow:0 0 18px rgba(255,42,68,.6),0 0 70px rgba(255,42,68,.3)}
@@ -246,4 +249,578 @@ section[id]{scroll-margin-top:2rem}
 
 <!-- Opening gate -->
 <div id="gate" class="gate">
-  <!-- Before 12:00 AM IST on 14 De
+  <!-- Before 12:00 AM IST on 14 Dec: locked countdown -->
+  <div id="gateLock" class="gate-in lock" hidden>
+    <p class="cd-label">YOUR SURPRISE OPENS IN</p>
+    <div class="panel" role="timer" aria-live="off">
+      <div class="clock">
+        <div class="unit"><div class="num" id="lk-d">00</div><div class="ulab">DAYS</div></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><div class="num" id="lk-h">00</div><div class="ulab">HOURS</div></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><div class="num" id="lk-m">00</div><div class="ulab">MINUTES</div></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit sec-u" id="lkSecUnit"><div class="num" id="lk-s">00</div><div class="ulab">SECONDS</div></div>
+      </div>
+    </div>
+    <p class="cd-note">Come back at 12:00 AM on December 14.</p>
+  </div>
+
+  <!-- From 12:00 AM IST on 14 Dec: the opening screen -->
+  <div id="gateOpen" class="gate-in">
+    <p class="kicker">THIS DAY IS ALL ABOUT YOU</p>
+    <h1 class="title"><span class="l1">HAPPY BIRTHDAY</span><span class="l2">ANJALI</span></h1>
+    <p class="sub">Made something for you. Hope you like it. ❤️</p>
+    <div class="enter-wrap"><button id="enter" class="btn pulse" type="button">ENTER</button></div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header id="nav" class="nav" hidden>
+  <nav class="links" aria-label="Sections">
+    <a href="#countdown">Countdown</a>
+    <a href="#letter">Letter</a>
+    <a href="#memories">Memories</a>
+    <a href="#cakeSec">Cake</a>
+    <a href="#quizSec">Quiz</a>
+    <a href="#surprise">Surprise</a>
+  </nav>
+  <button id="musicBtn" class="iconbtn" type="button" aria-label="Toggle music" aria-pressed="false">
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+    <svg class="onic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  </button>
+</header>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+
+<main id="main" hidden>
+
+  <!-- 1. Countdown -->
+  <section id="countdown">
+    <p class="cd-label">THE BIRTHDAY COUNTDOWN</p>
+    <div class="panel" role="timer" aria-live="off">
+      <div class="clock">
+        <div class="unit"><div class="num" id="cd-d">00</div><div class="ulab">DAYS</div></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><div class="num" id="cd-h">00</div><div class="ulab">HOURS</div></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><div class="num" id="cd-m">00</div><div class="ulab">MINUTES</div></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit sec-u" id="secUnit"><div class="num" id="cd-s">00</div><div class="ulab">SECONDS</div></div>
+      </div>
+    </div>
+    <p class="cd-note" id="cdNote">Until the last minute of your birthday.</p>
+    <p class="cd-done" id="cdDone">THE DAY MAY BE OVER, BUT YOU DESERVE TO BE CELEBRATED EVERY DAY.</p>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+  <!-- 2. Letter -->
+  <section id="letter">
+    <div class="sec">
+      <h2>A little something from me...</h2>
+      <article class="paper">
+        <p>Anjali,</p>
+        <p>I wanted to make something special for you, so I made this. It may be just a small website, but I made it with a lot of love, and I hope you can feel that while you read it.</p>
+        <p>Your happiness matters to me. More than I say out loud, probably. If this makes you smile even for a minute, then every hour I spent on it was worth it.</p>
+        <p>I hope your coming year is filled with beautiful memories. Good days, good food, good people, and all the little things you have been wishing for.</p>
+        <p>That is all I really wanted. I want you to smile when you see this.</p>
+        <p class="sign">Yours,<br>Chetan ❤️</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. Gallery -->
+  <section id="memories">
+    <div class="sec wide">
+      <h2>Our memories</h2>
+      <p class="lead">A few of my favourite moments. Tap any photo to see it bigger.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Cake -->
+  <section id="cakeSec" class="center">
+    <div class="sec">
+      <h2>A cake for you</h2>
+      <p class="lead">Close your eyes, think of something you really want, and tap the button.</p>
+      <div class="cake-wrap" id="cake">
+        <div class="aura"></div>
+        <svg viewBox="0 0 300 280" role="img" aria-label="A birthday cake with five candles">
+          <defs>
+            <linearGradient id="gBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#85152a"/><stop offset="1" stop-color="#560c1a"/></linearGradient>
+            <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a51a33"/><stop offset="1" stop-color="#7a1226"/></linearGradient>
+            <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c22846"/><stop offset="1" stop-color="#96182f"/></linearGradient>
+            <linearGradient id="gFl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36a"/><stop offset=".6" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3b3b"/></linearGradient>
+          </defs>
+          <ellipse cx="150" cy="258" rx="140" ry="14" fill="#1b080d" stroke="rgba(255,42,68,.25)"/>
+          <rect x="44" y="160" width="212" height="92" rx="16" fill="url(#gBot)"/>
+          <rect x="70" y="104" width="160" height="60" rx="14" fill="url(#gMid)"/>
+          <rect x="96" y="64" width="108" height="44" rx="12" fill="url(#gTop)"/>
+          <g fill="#efd6d0">
+            <rect x="40" y="152" width="220" height="18" rx="9"/>
+            <path d="M62 166v14a5 5 0 0 0 10 0v-14z"/><path d="M112 166v20a5 5 0 0 0 10 0v-20z"/><path d="M168 166v12a5 5 0 0 0 10 0v-12z"/><path d="M222 166v18a5 5 0 0 0 10 0v-18z"/>
+            <rect x="66" y="96" width="168" height="16" rx="8"/>
+            <path d="M84 108v12a5 5 0 0 0 10 0v-12z"/><path d="M140 108v18a5 5 0 0 0 10 0v-18z"/><path d="M196 108v10a5 5 0 0 0 10 0v-10z"/>
+            <rect x="92" y="56" width="116" height="14" rx="7"/>
+          </g>
+          <g fill="#f4b6c0" opacity=".8">
+            <circle cx="78" cy="198" r="2.2"/><circle cx="120" cy="232" r="2.2"/><circle cx="176" cy="196" r="2.2"/><circle cx="224" cy="222" r="2.2"/><circle cx="92" cy="240" r="2.2"/><circle cx="200" cy="240" r="2.2"/><circle cx="62" cy="226" r="2.2"/><circle cx="240" cy="196" r="2.2"/>
+          </g>
+          <text x="150" y="226" text-anchor="middle" font-family="Caveat,'Segoe Script',cursive" font-size="38" font-weight="700" fill="#f7e2e0">Anjali</text>
+          <!-- candles -->
+          <g id="candles">
+            <g><rect x="111" y="26" width="6" height="34" rx="2" fill="#f5d6d0"/><rect x="113.2" y="21" width="1.6" height="6" fill="#2a1a1a"/><g transform="translate(114,23)"><g class="flame" style="animation-delay:-.2s"><path d="M0 -20C7 -11 7 -3 0 1C-7 -3 -7 -11 0 -20Z" fill="url(#gFl)"/><path d="M0 -10C3 -6 3 -2 0 0C-3 -2 -3 -6 0 -10Z" fill="#fff3c0"/></g><path class="smoke" d="M0 -22c-4 -6 4 -10 0 -16s4 -10 0 -16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/></g></g>
+            <g><rect x="128" y="26" width="6" height="34" rx="2" fill="#ff8da0"/><rect x="130.2" y="21" width="1.6" height="6" fill="#2a1a1a"/><g transform="translate(131,23)"><g class="flame" style="animation-delay:-.5s"><path d="M0 -20C7 -11 7 -3 0 1C-7 -3 -7 -11 0 -20Z" fill="url(#gFl)"/><path d="M0 -10C3 -6 3 -2 0 0C-3 -2 -3 -6 0 -10Z" fill="#fff3c0"/></g><path class="smoke" d="M0 -22c-4 -6 4 -10 0 -16s4 -10 0 -16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round" style="animation-delay:.15s"/></g></g>
+            <g><rect x="147" y="26" width="6" height="34" rx="2" fill="#f5d6d0"/><rect x="149.2" y="21" width="1.6" height="6" fill="#2a1a1a"/><g transform="translate(150,23)"><g class="flame" style="animation-delay:-.7s"><path d="M0 -20C7 -11 7 -3 0 1C-7 -3 -7 -11 0 -20Z" fill="url(#gFl)"/><path d="M0 -10C3 -6 3 -2 0 0C-3 -2 -3 -6 0 -10Z" fill="#fff3c0"/></g><path class="smoke" d="M0 -22c-4 -6 4 -10 0 -16s4 -10 0 -16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round" style="animation-delay:.3s"/></g></g>
+            <g><rect x="166" y="26" width="6" height="34" rx="2" fill="#ff8da0"/><rect x="168.2" y="21" width="1.6" height="6" fill="#2a1a1a"/><g transform="translate(169,23)"><g class="flame" style="animation-delay:-.35s"><path d="M0 -20C7 -11 7 -3 0 1C-7 -3 -7 -11 0 -20Z" fill="url(#gFl)"/><path d="M0 -10C3 -6 3 -2 0 0C-3 -2 -3 -6 0 -10Z" fill="#fff3c0"/></g><path class="smoke" d="M0 -22c-4 -6 4 -10 0 -16s4 -10 0 -16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round" style="animation-delay:.1s"/></g></g>
+            <g><rect x="185" y="26" width="6" height="34" rx="2" fill="#f5d6d0"/><rect x="187.2" y="21" width="1.6" height="6" fill="#2a1a1a"/><g transform="translate(188,23)"><g class="flame" style="animation-delay:-.6s"><path d="M0 -20C7 -11 7 -3 0 1C-7 -3 -7 -11 0 -20Z" fill="url(#gFl)"/><path d="M0 -10C3 -6 3 -2 0 0C-3 -2 -3 -6 0 -10Z" fill="#fff3c0"/></g><path class="smoke" d="M0 -22c-4 -6 4 -10 0 -16s4 -10 0 -16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round" style="animation-delay:.25s"/></g></g>
+          </g>
+        </svg>
+      </div>
+      <button id="wishBtn" class="btn" type="button" aria-pressed="false">Make a wish</button>
+      <p id="wishMsg" class="wish" aria-live="polite">I hope every little wish in your heart comes true. ❤️</p>
+    </div>
+  </section>
+
+  <!-- 5. Quiz -->
+  <section id="quizSec">
+    <div class="sec">
+      <h2>How well do you know us?</h2>
+      <p class="lead">Five questions. No pressure. Okay, a little pressure.</p>
+      <div class="quiz">
+        <div class="prog" id="prog" aria-hidden="true"></div>
+        <p class="qcount" id="qcount"></p>
+        <div class="qstage" id="qstage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Final surprise -->
+  <section id="surprise">
+    <div class="fhearts" id="fhearts" aria-hidden="true"></div>
+    <div class="fin">
+      <h2>ONE LAST THING, ANJALI...</h2>
+      <button id="openFinal" class="btn pulse" type="button">Open your final surprise ❤️</button>
+      <div id="msg" class="msg" hidden>
+        <p style="--d:0s">Anjali, I don't know whether this little surprise made your day, but I genuinely hope it made you smile.</p>
+        <p style="--d:2s">I made this because I wanted to give you something different, something you could keep and revisit.</p>
+        <p class="bday" style="--d:4s">Happy Birthday once again.</p>
+        <p style="--d:5.8s">Take care of yourself, keep smiling, and never forget how special you are.</p>
+        <p class="with" style="--d:7.6s">With love,<br>Chetan ❤️</p>
+      </div>
+      <p class="foot">Made by Chetan, for Anjali.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="lbClose" class="iconbtn lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <div class="lb-nav">
+    <button id="lbPrev" class="iconbtn" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="lbCount" class="lb-count"></span>
+    <button id="lbNext" class="iconbtn" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<button id="toTop" class="iconbtn totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   EDIT THESE TWO LISTS TO MAKE IT MORE PERSONAL
+   ===================================================================== */
+
+// Photo captions. Change the text to real memories. Keep the file names the same.
+// "ar" is the shape of the tile (width/height). It only changes how the tile is cropped.
+var PHOTOS = [
+  { src:'images/anjali1.jpg', ar:'4/5', cap:'Still one of my favourite photos of you' },
+  { src:'images/anjali2.jpg', ar:'1/1', cap:'This one always makes me smile' },
+  { src:'images/anjali3.jpg', ar:'3/4', cap:'Us, being us' },
+  { src:'images/anjali4.jpg', ar:'1/1', cap:'A day I would not change' },
+  { src:'images/anjali5.jpg', ar:'4/5', cap:'You, when you did not know I was looking' },
+  { src:'images/anjali6.jpg', ar:'3/4', cap:'One more for the memory box' }
+];
+
+// Quiz questions. "a" is the index (starting at 0) of the correct option.
+// Swap these for real memories only the two of you know.
+var QUIZ = [
+  { q:'What did Chetan make for your birthday?',
+    o:['A surprise party','A little website, made with love','A new phone','Absolutely nothing'], a:1 },
+  { q:'When is your birthday?',
+    o:['December 4','December 24','December 14','January 14'], a:2 },
+  { q:'What does Chetan most want to see when you open this?',
+    o:['A quick scroll and a close','A five-star review','A very serious face','You, smiling'], a:3 },
+  { q:'Who is Chetan\u2019s favourite person in the whole world?',
+    o:['Anjali','His phone','Sleep','Whoever has the last slice of pizza'], a:0 },
+  { q:'How often do you deserve to be celebrated?',
+    o:['Once a year, tops','Only on weekends','Every single day','Only when it\u2019s convenient'], a:2 }
+];
+
+/* ===================================================================== */
+
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var rand = function(a,b){ return a + Math.random()*(b-a); };
+var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+/* ---------- toast ---------- */
+var toastEl = $('#toast'), toastT;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
+}
+
+/* ---------- loader ---------- */
+var loader = $('#loader'), gate = $('#gate'), t0 = Date.now(), loaderDone = false;
+function hideLoader(){
+  if(loaderDone) return;
+  loaderDone = true;
+  setTimeout(function(){
+    loader.classList.add('gone');
+    gate.classList.add('ready');
+    setTimeout(function(){ loader.hidden = true; }, 800);
+  }, Math.max(0, 1500 - (Date.now() - t0)));
+}
+window.addEventListener('load', hideLoader);
+setTimeout(hideLoader, 4000);
+
+/* ---------- embers (light canvas particles) ---------- */
+var embers = (function(){
+  var c = $('#embers'), ctx = c.getContext('2d'), w = 0, h = 0, parts = [], running = false, started = false;
+  function size(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = window.innerWidth; h = window.innerHeight;
+    c.width = Math.round(w*dpr); c.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function make(init){
+    return { x:Math.random()*w, y:init ? Math.random()*h : h+10, r:rand(.4,1.9), vy:-rand(.1,.42), vx:rand(-.08,.08), a:rand(.15,.6), p:rand(0,6.28), hot:Math.random()<.35 };
+  }
+  function build(){
+    parts = [];
+    var n = Math.min(42, Math.round(w/11));
+    for(var i=0;i<n;i++) parts.push(make(true));
+  }
+  function tick(t){
+    if(!running) return;
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i];
+      p.y += p.vy; p.x += p.vx + Math.sin(t/1800 + p.p)*.12;
+      if(p.y < -10){ parts[i] = make(false); continue; }
+      ctx.globalAlpha = p.a * (.6 + .4*Math.sin(t/700 + p.p));
+      ctx.fillStyle = p.hot ? '#ff6a3d' : '#ff2a44';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  function start(){
+    if(RM || running) return;
+    if(!started){ size(); build(); started = true; }
+    running = true; requestAnimationFrame(tick);
+  }
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function(){
+    if(!started || window.innerWidth === lastW) return; // ignore the Android address-bar resize
+    lastW = window.innerWidth; size(); build();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!started) return;
+    if(document.hidden){ running = false; } else { start(); }
+  });
+  return { start:start };
+})();
+
+/* ---------- floating hearts ---------- */
+function spawnHeart(box, o){
+  var h = document.createElement('span');
+  h.className = 'heart';
+  h.innerHTML = HEART;
+  h.style.cssText = 'left:'+rand(2,96)+'%;--s:'+rand(o.min,o.max)+'px;--t:'+rand(o.t1,o.t2)+'s;--o:'+rand(o.o1,o.o2)+
+    ';--dx:'+rand(-40,40)+'px;--rise:'+(box.clientHeight+80)+'px;animation-delay:'+(o.delay||0)+'s';
+  h.addEventListener('animationend', function(){ h.remove(); });
+  box.appendChild(h);
+}
+var ambientBox = $('#hearts'), finalBox = $('#fhearts'), finalVisible = false, heartsOn = false;
+function startHearts(){
+  if(RM || heartsOn) return;
+  heartsOn = true;
+  setInterval(function(){
+    if(!document.hidden && ambientBox.children.length < 7)
+      spawnHeart(ambientBox, {min:12,max:22,t1:15,t2:24,o1:.1,o2:.2});
+  }, 3200);
+  setInterval(function(){
+    if(!document.hidden && finalVisible && finalBox.children.length < 16)
+      spawnHeart(finalBox, {min:14,max:30,t1:10,t2:16,o1:.2,o2:.45});
+  }, 900);
+}
+
+/* ---------- enter ---------- */
+$('#enter').addEventListener('click', function(){
+  var main = $('#main');
+  gate.classList.add('leaving');
+  $('#nav').hidden = false;
+  main.hidden = false;
+  main.classList.add('enter-in');
+  document.body.classList.remove('locked');
+  window.scrollTo(0,0);
+  embers.start();
+  startHearts();
+  setTimeout(function(){ gate.hidden = true; }, 950);
+});
+
+/* ---------- countdown (India Standard Time) ---------- */
+// 15 Dec 2026, 00:00:00 IST  ==  14 Dec 2026, 18:30:00 UTC
+var TARGET = Date.UTC(2026, 11, 14, 18, 30, 0);
+var pv = new URLSearchParams(window.location.search).get('preview');
+if(pv === 'soon') TARGET = Date.now() + 12000;   // test: ends in 12 seconds
+if(pv === 'done') TARGET = Date.now() - 1000;    // test: already finished
+var cd = { d:$('#cd-d'), h:$('#cd-h'), m:$('#cd-m'), s:$('#cd-s') }, secUnit = $('#secUnit'), cdSec = $('#countdown');
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function updateClock(){
+  var diff = TARGET - Date.now();
+  if(diff <= 0){
+    cd.d.textContent = cd.h.textContent = cd.m.textContent = cd.s.textContent = '00';
+    cdSec.classList.add('done');
+    return;
+  }
+  var s = Math.floor(diff/1000);
+  cd.d.textContent = pad(Math.floor(s/86400));
+  cd.h.textContent = pad(Math.floor((s%86400)/3600));
+  cd.m.textContent = pad(Math.floor((s%3600)/60));
+  cd.s.textContent = pad(s%60);
+  secUnit.classList.remove('tick'); void secUnit.offsetWidth; secUnit.classList.add('tick');
+  setTimeout(updateClock, 1000 - (Date.now() % 1000) + 5);
+}
+updateClock();
+
+/* ---------- midnight lock: the site opens at 12:00 AM IST on 14 Dec ---------- */
+// 14 Dec 2026, 00:00:00 IST  ==  13 Dec 2026, 18:30:00 UTC
+var OPEN_AT = Date.UTC(2026, 11, 13, 18, 30, 0);
+if(pv === 'soon' || pv === 'done') OPEN_AT = 0;      // test: skip the lock
+if(pv === 'locked') OPEN_AT = Date.now() + 12000;    // test: opens in 12 seconds
+var lk = { d:$('#lk-d'), h:$('#lk-h'), m:$('#lk-m'), s:$('#lk-s') }, lkUnit = $('#lkSecUnit');
+var gateOpen = $('#gateOpen'), gateLock = $('#gateLock');
+function updateLock(){
+  var diff = OPEN_AT - Date.now();
+  if(diff <= 0){ gateLock.hidden = true; gateOpen.hidden = false; return; }
+  var s = Math.floor(diff/1000);
+  lk.d.textContent = pad(Math.floor(s/86400));
+  lk.h.textContent = pad(Math.floor((s%86400)/3600));
+  lk.m.textContent = pad(Math.floor((s%3600)/60));
+  lk.s.textContent = pad(s%60);
+  lkUnit.classList.remove('tick'); void lkUnit.offsetWidth; lkUnit.classList.add('tick');
+  setTimeout(updateLock, 1000 - (Date.now() % 1000) + 5);
+}
+if(OPEN_AT > Date.now()){ gateOpen.hidden = true; gateLock.hidden = false; updateLock(); }
+
+/* ---------- nav, scroll, back to top ---------- */
+var links = $$('.links a');
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var id = '#' + e.target.id, active = null;
+    links.forEach(function(l){ var on = l.getAttribute('href') === id; l.classList.toggle('on', on); if(on) active = l; });
+    if(active) active.parentElement.scrollTo({ left: Math.max(0, active.offsetLeft - 60), behavior: RM ? 'auto' : 'smooth' });
+  });
+}, { rootMargin:'-45% 0px -50% 0px' });
+links.forEach(function(l){ var s = $(l.getAttribute('href')); if(s) io.observe(s); });
+
+var toTop = $('#toTop'), ticking = false;
+window.addEventListener('scroll', function(){
+  if(ticking) return; ticking = true;
+  requestAnimationFrame(function(){ toTop.classList.toggle('show', window.scrollY > 700); ticking = false; });
+}, { passive:true });
+toTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior: RM ? 'auto' : 'smooth' }); });
+
+/* ---------- gallery + lightbox ---------- */
+var grid = $('#grid'), lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbCount = $('#lbCount'), cur = 0;
+PHOTOS.forEach(function(p, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'shot';
+  b.style.setProperty('--ar', p.ar); b.dataset.file = p.src;
+  b.setAttribute('aria-label', 'Open photo ' + (i+1) + ': ' + p.cap);
+  var img = new Image();
+  img.addEventListener('error', function(){ b.classList.add('missing'); });
+  img.alt = p.cap; img.loading = 'lazy'; img.decoding = 'async'; img.src = p.src;
+  var cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = p.cap;
+  b.appendChild(img); b.appendChild(cap);
+  b.addEventListener('click', function(){ openLB(i); });
+  grid.appendChild(b);
+});
+function showLB(i){
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  var p = PHOTOS[cur];
+  lbImg.src = p.src; lbImg.alt = p.cap; lbCap.textContent = p.cap;
+  lbCount.textContent = (cur+1) + ' / ' + PHOTOS.length;
+}
+function openLB(i){
+  if(grid.children[i].classList.contains('missing')){ toast('Add ' + PHOTOS[i].src + ' to see this photo.'); return; }
+  showLB(i); lb.hidden = false;
+  requestAnimationFrame(function(){ lb.classList.add('open'); });
+  document.body.classList.add('locked');
+  $('#lbClose').focus();
+}
+function closeLB(){
+  lb.classList.remove('open'); document.body.classList.remove('locked');
+  setTimeout(function(){ lb.hidden = true; }, 300);
+}
+lbImg.addEventListener('error', function(){ lbImg.removeAttribute('src'); });
+$('#lbClose').addEventListener('click', closeLB);
+$('#lbPrev').addEventListener('click', function(){ showLB(cur-1); });
+$('#lbNext').addEventListener('click', function(){ showLB(cur+1); });
+lb.addEventListener('click', function(e){ if(e.target === lb) closeLB(); });
+document.addEventListener('keydown', function(e){
+  if(lb.hidden) return;
+  if(e.key === 'Escape') closeLB();
+  if(e.key === 'ArrowLeft') showLB(cur-1);
+  if(e.key === 'ArrowRight') showLB(cur+1);
+});
+var sx = 0;
+lb.addEventListener('touchstart', function(e){ sx = e.changedTouches[0].clientX; }, { passive:true });
+lb.addEventListener('touchend', function(e){
+  var dx = e.changedTouches[0].clientX - sx;
+  if(Math.abs(dx) > 50) showLB(cur + (dx < 0 ? 1 : -1));
+}, { passive:true });
+
+/* ---------- cake ---------- */
+var cake = $('#cake'), wishBtn = $('#wishBtn'), wishMsg = $('#wishMsg'), blown = false;
+function confetti(){
+  if(RM) return;
+  var fx = $('#fx'), r = cake.getBoundingClientRect();
+  var ox = r.left + r.width/2, oy = r.top + r.height*0.12;
+  var cols = ['#ff2a44','#ff6a3d','#f5c97a','#f2e2e2','#b3122e'];
+  for(var i=0;i<34;i++){
+    var s = document.createElement('span'), size = rand(5,9);
+    s.className = 'conf';
+    s.style.cssText = 'left:'+ox+'px;top:'+oy+'px;width:'+size+'px;height:'+(size*rand(.5,1.4))+'px;background:'+cols[i%cols.length]+';border-radius:'+(Math.random()<.4?'50%':'1px');
+    fx.appendChild(s);
+    var ang = rand(-Math.PI*.95, -Math.PI*.05), v = rand(80,200);
+    var dx = Math.cos(ang)*v, dy = Math.sin(ang)*v, rot = rand(-540,540);
+    var a = s.animate([
+      { transform:'translate(0,0) rotate(0deg)', opacity:1 },
+      { transform:'translate('+dx+'px,'+dy+'px) rotate('+(rot/2)+'deg)', opacity:1, offset:.45 },
+      { transform:'translate('+(dx*1.25)+'px,'+(dy+260)+'px) rotate('+rot+'deg)', opacity:0 }
+    ], { duration:rand(1400,2300), easing:'cubic-bezier(.2,.6,.4,1)', fill:'forwards' });
+    a.onfinish = (function(el){ return function(){ el.remove(); }; })(s);
+  }
+}
+wishBtn.addEventListener('click', function(){
+  blown = !blown;
+  cake.classList.toggle('out', blown);
+  wishMsg.classList.toggle('show', blown);
+  wishBtn.textContent = blown ? 'Light the candles again' : 'Make a wish';
+  wishBtn.setAttribute('aria-pressed', blown);
+  if(blown) confetti();
+});
+
+/* ---------- quiz ---------- */
+var qi = 0, score = 0, locked = false;
+var stage = $('#qstage'), prog = $('#prog'), qcount = $('#qcount');
+function renderProg(allDone){
+  prog.innerHTML = '';
+  QUIZ.forEach(function(_, i){
+    var s = document.createElement('i');
+    if(allDone || i < qi) s.className = 'done'; else if(i === qi) s.className = 'now';
+    prog.appendChild(s);
+  });
+}
+function swap(fn){
+  stage.classList.add('out');
+  setTimeout(function(){
+    fn();
+    stage.classList.add('pre'); stage.classList.remove('out');
+    void stage.offsetWidth;
+    stage.classList.remove('pre');
+  }, 260);
+}
+function renderQ(){
+  locked = false;
+  var item = QUIZ[qi];
+  qcount.textContent = 'QUESTION ' + (qi+1) + ' OF ' + QUIZ.length;
+  renderProg(false);
+  stage.innerHTML = '';
+  var h = document.createElement('p'); h.className = 'qtext'; h.textContent = item.q;
+  var box = document.createElement('div'); box.className = 'opts';
+  item.o.forEach(function(t, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = t;
+    b.addEventListener('click', function(){ pick(i); });
+    box.appendChild(b);
+  });
+  var fb = document.createElement('p'); fb.className = 'fb'; fb.id = 'fb'; fb.setAttribute('aria-live','polite');
+  var nx = document.createElement('button');
+  nx.type = 'button'; nx.className = 'btn qnext'; nx.id = 'qnext'; nx.hidden = true;
+  nx.textContent = (qi === QUIZ.length-1) ? 'See my result' : 'Next question';
+  nx.addEventListener('click', function(){
+    swap(function(){ qi++; if(qi < QUIZ.length) renderQ(); else renderResult(); });
+  });
+  stage.appendChild(h); stage.appendChild(box); stage.appendChild(fb); stage.appendChild(nx);
+}
+function pick(i){
+  if(locked) return; locked = true;
+  var item = QUIZ[qi];
+  $$('#qstage .opt').forEach(function(o, j){
+    if(j === item.a) o.classList.add('right'); else if(j === i) o.classList.add('wrong'); else o.classList.add('dim');
+    o.disabled = true;
+  });
+  if(i === item.a){ score++; $('#fb').textContent = 'Correct. You know us well.'; }
+  else { $('#fb').textContent = 'Not this one, but I like how you think.'; }
+  if(prog.children[qi]) prog.children[qi].className = 'done';
+  $('#qnext').hidden = false;
+}
+function renderResult(){
+  var lines = ['Okay, we definitely need a rematch.','Okay, we definitely need a rematch.','Hmm. We will have to spend more time together.','Not bad at all.','So close. Almost perfect.','Full marks. Of course you know us.'];
+  qcount.textContent = 'ALL DONE';
+  renderProg(true);
+  stage.innerHTML = '<div class="result"><p class="score">' + score + ' / ' + QUIZ.length + '</p>' +
+    '<p class="rline">' + lines[Math.min(score, 5)] + '</p>' +
+    '<p class="final-line">Whatever your score is, you\u2019re still my favourite person. \u2764\uFE0F</p>' +
+    '<button type="button" class="btn" id="again">Play again</button></div>';
+  $('#again').addEventListener('click', function(){
+    swap(function(){ qi = 0; score = 0; renderQ(); });
+  });
+}
+renderQ();
+
+/* ---------- final surprise ---------- */
+var finalIO = new IntersectionObserver(function(es){ finalVisible = es[0].isIntersecting; }, { threshold:.2 });
+finalIO.observe($('#surprise'));
+$('#openFinal').addEventListener('click', function(){
+  var b = this, msg = $('#msg');
+  b.classList.add('gone');
+  if(!RM) for(var i=0;i<14;i++) spawnHeart(finalBox, {min:16,max:34,t1:8,t2:13,o1:.3,o2:.55,delay:rand(0,1.6)});
+  setTimeout(function(){
+    b.hidden = true; msg.hidden = false;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ msg.classList.add('show'); }); });
+  }, 500);
+});
+
+/* ---------- music (optional, only starts when she taps the button) ---------- */
+var bgm = $('#bgm'), mBtn = $('#musicBtn'), playing = false;
+function setMusic(on){ playing = on; mBtn.classList.toggle('on', on); mBtn.setAttribute('aria-pressed', on); }
+mBtn.addEventListener('click', function(){
+  if(playing){ bgm.pause(); setMusic(false); return; }
+  var p;
+  try{ p = bgm.play(); }catch(err){ p = null; }
+  if(p && p.then){
+    p.then(function(){ setMusic(true); }).catch(function(){
+      setMusic(false); mBtn.hidden = true; toast('Music is not available right now.');
+    });
+  }else{
+    mBtn.hidden = true; toast('Music is not available right now.');
+  }
+});
+bgm.addEventListener('error', function(){ setMusic(false); mBtn.hidden = true; });
+
+})();
+</script>
+</body>
+</html>
